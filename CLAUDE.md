@@ -8,9 +8,15 @@ Le repo n'est qu'un squelette. Rien n'est implémenté :
 - aucun code dans src/ (seulement des `__init__.py` vides), aucun test ;
 - aucun dataset dans data/, aucune expérience dans experiments/, aucun résultat dans results/ ;
 - 70 PDF dans papers/ (8 listés ci-dessous + 62 ajoutés le 2026-11-14 depuis
-  docs/etat-de-lart/sources.md, liste complète dans papers/papers.toml). 3 fiches dans notes/
-  (maity2026, mattern2023, tong2026). 12 autres papiers lus en lecture ciblée le 2026-11-16 (sans fiche)
+  docs/etat-de-lart/sources.md, liste complète dans papers/papers.toml). 37 fiches dans notes/
+  (maity2026, mattern2023, tong2026 + 34 ajoutées le 2026-11-23 par des sous-agents, une famille de
+  méthodes chacun). 12 autres papiers lus en lecture ciblée le 2026-11-16 (sans fiche)
   pour notes/mini_etat_de_l_art_checkpoint.md ;
+- methods/ (créé le 2026-11-23) : 12 mini-rapports, un par famille de méthodes (logprobs,
+  calibration, voisins, boîte noire génération / prompting, dataset inference, watermarking,
+  tests statistiques, mémorisation, MIA code, baselines aveugles, audit d'API) +
+  methods/tableau_comparatif.md. Plusieurs chiffres de tableaux sont marqués « à revérifier »
+  dans les fiches (extraction pdftotext désalignée) ;
 - docs/model_access.md et les fichiers de notes sont des gabarits vides, sauf notes/etat_de_l_art.md
   (synthèse courte de la littérature, rédigée à partir des résumés).
 - Rapport : skill /build-report + scripts/build_report.py (testé dans tests/test_build_report.py).
@@ -35,7 +41,7 @@ sur la version authentique et sur des versions perturbées du même code ?
 6. Construire un outil interactif de test en temps réel.
 7. Analyser l'influence de l'architecture et des caractéristiques du code.
 
-## Littérature (PDF téléchargés dans papers/<catégorie>/, pas encore lus ni fichés)
+## Littérature (PDF dans papers/<catégorie>/ ; papiers fichés : voir notes/ et methods/)
 Catégories et liste complète (70 papiers) : papers/README.md. Ci-dessous, les 8 papiers de départ.
 Fondations MIA sur LLM :
 - mia-scores-logprobs/carlini2021-extracting-training-data.pdf : Carlini et al., arXiv 2012.07805 (scores loss, zlib).
