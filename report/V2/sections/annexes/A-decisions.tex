@@ -1,0 +1,10 @@
+% Source : notes/decisions.md (une entrée par décision : date, décision, justification, alternatives écartées).
+\section{Décisions méthodologiques}\label{ann:decisions}
+	\subsection{15 novembre 2026 : première phase restreinte aux modèles gratuits}
+		\paragraph{Décision.} La première phase du projet n'utilise que des accès gratuits : des modèles à poids ouverts exécutés localement avec la bibliothèque \texttt{transformers}. Les tests réels des API payantes sont reportés, sous réserve d'un budget.
+
+		\paragraph{Justification.} Toutes les API visées demandent un paiement pour la moindre requête. Les modèles gratuits d'OpenRouter ne conviennent pas : 14 modèles sur 467 sont gratuits dans le catalogue public (relevé du 15 novembre 2026), aucun n'est un modèle du sujet, et OpenRouter ne renvoie jamais les log-probabilités du prompt. En local, on dispose des log-probabilités de chaque token d'entrée, qu'exigent les scores de la \cref{sec:ea-mia}. Enfin, avec un modèle dont le corpus d'entraînement est public, le label membre est documentable, ce que les API fermées ne permettent pas.
+
+		\paragraph{Contrainte matérielle.} La machine disponible dispose d'une carte NVIDIA GeForce RTX 2050 (4 Go de mémoire graphique) et de 16 Go de mémoire vive, ce qui limite l'exécution locale à des modèles d'environ 1 à 3 milliards de paramètres. Mistral Small 24B, LLaMA 3.3 70B et DeepSeek-V3 ne tournent pas sur cette machine.
+
+		\paragraph{Alternatives écartées pour l'instant.} Payer les API (pas de budget à ce jour, question posée aux encadrants) ; utiliser les modèles gratuits d'OpenRouter (pas de log-probabilités du prompt, corpus d'entraînement inconnu). Les GPU gratuits en ligne (Colab, Kaggle) pour les modèles de 7 à 24 milliards de paramètres restent à évaluer.

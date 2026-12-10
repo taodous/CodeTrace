@@ -14,3 +14,12 @@
   cadre, données, protocole, conclusion, annexes B et C. 18 \afaire, 9 \averifier.
 - Correctif du préambule du skill build-report (\cref avec babel french, largeur des numéros
   dans la table des matières).
+
+## 2026-12-09
+- Fiche du2025 (SoK copyright auditing), lue sur le HTML arXiv ; affirmations qualitatives
+  revérifiées sur le PDF (pdftotext), chiffres des tableaux encore à revérifier.
+- Commit des 34 fiches et de methods/ (a5a29c9).
+- Rapport V2 généré (report/V2/main.pdf, 20 pages, 0 erreur) : état de l'art réécrit (section 2,
+  ~7 pages, 22 travaux, 5 familles, tableau comparatif), tableau d'accès API dans le cadre,
+  annexe A, résumé et contributions. 16 \afaire, 0 \averifier. Diff latexdiff en échec.
+- Prochaines étapes : relecture du texte de l'état de l'art, Gantt (étape 3 de todo.md).

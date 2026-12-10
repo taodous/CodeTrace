@@ -1,0 +1,50 @@
+% Sources : CLAUDE.md (question de recherche, contraintes d'accès), docs/model_access.md (gabarit vide au 2026-11-14), notes/decisions.md.
+\section{Cadre formel et modèle de menace}\label{sec:cadre}
+	\subsection{Définition du problème}\label{sec:cadre-definition}
+		Soit $M$ un modèle de langage entraîné sur un corpus $D$ inconnu de l'auditeur, et $x$ un extrait de code. La question d'appartenance est de décider si $x \in D$. Une attaque associe à $x$ un score $s(x, M)$, puis décide que $x$ est membre si le score dépasse un seuil :
+		\begin{equation*}
+			\hat{y}(x) = \mathbb{1}\left[ s(x, M) > \tau \right].
+		\end{equation*}
+		Par convention, un score plus élevé indique une appartenance plus probable.
+
+		CodeTrace s'intéresse aux scores qui comparent l'extrait authentique $x$ à un ensemble de versions perturbées $\tilde{x}_1, \dots, \tilde{x}_m$, sémantiquement équivalentes à $x$ mais textuellement différentes. Ces scores prennent la forme générale
+		\begin{equation*}
+			s(x, M) = g\bigl(f(x, M), \{ f(\tilde{x}_j, M) \}_{j=1}^{m}\bigr),
+		\end{equation*}
+		où $f$ mesure la familiarité du modèle avec un texte (par exemple l'opposé de sa perte) et $g$ compare la valeur sur l'original aux valeurs sur les versions perturbées. Les choix de $f$, de $g$ et des perturbations seront précisés en \cref{sec:methodes}.
+
+		Au niveau du jeu de données, la question porte sur un ensemble $X = \{x_1, \dots, x_n\}$ (par exemple les fichiers d'un dépôt). La décision repose alors sur un test statistique appliqué à la distribution des scores de $X$, comparée à celle d'un ensemble de non-membres connus.
+
+		Le seuil $\tau$ n'est pas universel : il dépend du modèle et potentiellement du type de code. Nous évaluerons donc les scores indépendamment du seuil (AUC-ROC) et à des taux de faux positifs fixés (\cref{sec:protocole-metriques}).
+
+	\subsection{Modèle de menace et accès aux modèles}\label{sec:cadre-acces}
+		L'auditeur ne connaît pas $D$ et n'a aucun contrôle sur l'entraînement. Il dispose de l'extrait $x$ et d'un accès en lecture au modèle, dont le niveau varie :
+		\begin{itemize}
+			\item \textbf{boîte blanche} : accès aux poids et donc aux logits de tous les tokens, en entrée comme en sortie (modèles à poids ouverts exécutés localement) ;
+			\item \textbf{boîte grise} : accès par API aux log-probabilités, éventuellement limitées aux tokens générés et aux $k$ tokens les plus probables ;
+			\item \textbf{boîte noire} : accès au seul texte généré.
+		\end{itemize}
+
+		La distinction critique est celle entre log-probabilités du prompt et log-probabilités de la complétion. Les scores de la \cref{sec:ea-mia} demandent les premières. Si une API ne renvoie que les secondes, il faut une méthode fondée sur la complétion du code.
+
+		Le \cref{tab:cadre-acces} résume ce que la documentation des fournisseurs indique pour les modèles cités par le sujet. Il s'agit d'une vérification documentaire faite le 15 novembre 2026 : aucun appel réel n'a encore été fait. D'après cette documentation, aucune des deux API fermées ne renvoie les log-probabilités du prompt, ce qui exclut pour elles les scores de la \cref{sec:ea-mia}. Les trois modèles à poids ouverts les donnent en exécution locale, et deux d'entre eux par une API (Mistral, Together pour LLaMA).
+
+		\begin{table}[htbp]
+			\centering
+			\caption{Accès aux log-probabilités pour les modèles cités par le sujet, d'après la documentation des fournisseurs (relevé du 15 novembre 2026, sources détaillées dans \texttt{docs/model\_access.md}). Aucun test réel n'a encore été fait.}
+			\label{tab:cadre-acces}
+			\small
+			\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3cm}>{\raggedright\arraybackslash}p{2.6cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{2.2cm}@{}}
+				\toprule
+				Modèle & Accès & Log-probabilités du prompt & Cutoff annoncé \\
+				\midrule
+				GPT-5 & API fermée (OpenAI) & non & septembre 2024 \\
+				Gemini 2.5 Flash & API fermée (Google) & non (tokens générés seulement) & janvier 2025 \\
+				Mistral Small 24B & poids ouverts + API & oui en local ; paramètre documenté sur l'API Mistral & non publié \\
+				LLaMA 3.3 70B Instruct & poids ouverts & oui en local ; via l'API Together & décembre 2023 \\
+				DeepSeek-V3 & poids ouverts + API & oui en local (671 milliards de paramètres) ; non sur l'API DeepSeek & non publié \\
+				\bottomrule
+			\end{tabularx}
+		\end{table}
+
+		Deux alertes s'ajoutent. GPT-5 est marqué comme déprécié par OpenAI, et les requêtes vers Gemini 2.5 Flash sont redirigées vers un autre modèle depuis le 1\textsuperscript{er} décembre 2026 : un résultat obtenu sous ce nom après cette date concernerait un autre modèle. Par ailleurs, la machine disponible (4 Go de mémoire graphique) limite l'exécution locale à des modèles d'environ 1 à 3 milliards de paramètres (\cref{ann:decisions}).

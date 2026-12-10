@@ -21,7 +21,8 @@ Le repo n'est qu'un squelette. Rien n'est implémenté :
   (synthèse courte de la littérature, rédigée à partir des résumés).
 - Rapport : skill /build-report + scripts/build_report.py (testé dans tests/test_build_report.py).
   Template ECE dans report/template/. report/V1/ générée le 2026-11-14 (cadrage, état de l'art
-  préliminaire, aucun résultat). TeX Live 2026 installé (latexmk, biber, latexdiff, chktex).
+  préliminaire, aucun résultat). report/V2/ générée le 2026-12-09 (état de l'art complet à partir
+  des fiches, tableau d'accès API, toujours aucun résultat). TeX Live 2026 installé (latexmk, biber, latexdiff, chktex).
 
 Ne jamais affirmer qu'un fichier, un résultat ou un papier existe sans l'avoir vérifié dans le repo.
 Mettre à jour cette section quand une brique devient réelle.

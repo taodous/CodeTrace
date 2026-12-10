@@ -31,10 +31,11 @@ et `maity2026` (papier des encadrants).
 - [x] 8. `mia-code/koohestani2026-ast-pac` : voisinage perturbé adapté au code (perturbations AST).
 - [x] 9. `mia-code/yang2025-equivalent-transformations-mia` : effet des transformations
       sémantiquement équivalentes sur la détection (robustesse, évasion).
-- [ ] 10. `watermarking/du2025-sok-copyright-auditing` : approches proactives (watermarks, canaris)
+- [x] 10. `watermarking/du2025-sok-copyright-auditing` : approches proactives (watermarks, canaris)
       et cadre intrusif / non intrusif.
 
-Le 10 (du2025-sok) n'a été que survolé pour le cadrage du rapport watermarking : fiche à faire.
+Fiche du2025 faite le 2026-12-09 (sur le HTML arXiv ; chiffres des tableaux à revérifier sur le PDF,
+le rapport n'en cite aucun).
 Au-delà des 10 : 34 papiers fichés le 2026-11-23, liste dans les rubriques « Papiers lus » de
 chaque `methods/<méthode>.md`.
 
@@ -50,8 +51,8 @@ Pas d'état de l'art extensif : une vraie définition de chaque technique actuel
       Colonnes proposées : technique, famille, papier(s), accès requis (logprobs du prompt / texte
       généré / poids / marquage préalable), niveau (extrait / dataset), principe, avantages, limites,
       testé sur du code (oui / non), applicable aux API fermées (oui / non).
-- [ ] 2b. Rédiger l'état de l'art à partir du tableau (repartir de `notes/etat_de_l_art.md` et
-      `notes/mini_etat_de_l_art_checkpoint.md`).
+- [x] 2b. Rédiger l'état de l'art à partir du tableau : fait le 2026-12-09, section 2 de
+      `report/V2/main.pdf` (22 travaux, 5 familles, tableau comparatif, positionnement).
 
 ## Étape 3 : diagramme de Gantt des étapes suivantes (sur Notion)
 

@@ -1,0 +1,19 @@
+% Résumé (FR) et abstract (EN). Réécrits à CHAQUE version pour refléter l'état réel du projet.
+% 150 à 250 mots chacun : contexte, question, méthode, résultat principal (ou état d'avancement), portée.
+% Sources : tout le rapport (V1 : CLAUDE.md, notes/etat_de_l_art.md, notes/journal.md).
+\section*{Résumé}
+\addcontentsline{toc}{section}{Résumé}
+Les grands modèles de langage sont entraînés sur de vastes corpus de code public, souvent sans que les auteurs de ce code le sachent ni y consentent. Savoir si un extrait de code donné a servi à l'entraînement d'un modèle intéresse la protection des licences, la détection de fuites de secrets, la contamination des bancs d'essai et l'évaluation pédagogique. Le projet CodeTrace pose la question suivante : peut-on déterminer si un extrait de code a fait partie des données d'entraînement d'un modèle en comparant le comportement de ce modèle (log-probabilités des tokens, sorties générées) sur la version authentique et sur des versions perturbées du même code ?
+
+Cette deuxième version présente l'état de l'art, fondé sur des fiches de lecture détaillées de 22 travaux. Nous les organisons en cinq familles : scores sur les log-probabilités, comparaison entre version authentique et versions perturbées, méthodes en boîte noire, inférence au niveau d'un jeu de données, marquage proactif. La littérature montre que le signal au niveau d'un extrait est faible dès que membres et non-membres ont la même distribution, et qu'une partie des résultats publiés s'explique par un biais temporel. Aucun travail n'évalue la comparaison authentique contre perturbé sur de grands LLM généralistes avec ce contrôle. D'après la documentation des fournisseurs, GPT-5 et Gemini 2.5 Flash ne renvoient pas les log-probabilités du code fourni, ce qui impose deux protocoles. Aucune donnée n'a encore été collectée, aucune méthode n'est implémentée et aucun résultat expérimental n'est disponible.
+
+\noindent\textbf{Mots-clés :} inférence d'appartenance, données d'entraînement, grands modèles de langage, code source, provenance.
+
+\section*{Abstract}
+\addcontentsline{toc}{section}{Abstract}
+Large language models are trained on vast corpora of public code, often without the knowledge or consent of its authors. Knowing whether a given code snippet was used to train a model matters for licence enforcement, secret leakage detection, benchmark contamination and educational assessment. The CodeTrace project asks the following question: can we determine whether a code snippet was part of a model's training data by comparing the model's behaviour (token log-probabilities, generated outputs) on the authentic version and on perturbed versions of the same code?
+
+This second version presents the state of the art, based on detailed reading notes on 22 papers. We organise them into five families: log-probability scores, comparison between the authentic and perturbed versions, black-box methods, dataset-level inference, and proactive marking. The literature shows that the snippet-level signal is weak once members and non-members share the same distribution, and that part of the published results is explained by temporal bias. No work evaluates the authentic-versus-perturbed comparison on large general-purpose LLMs under this control. According to provider documentation, GPT-5 and Gemini 2.5 Flash do not return log-probabilities for the input code, which calls for two protocols. No data has been collected yet, no method is implemented and no experimental result is available.
+
+\noindent\textbf{Keywords:} membership inference, training data, large language models, source code, provenance.
+\newpage
