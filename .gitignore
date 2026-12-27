@@ -6,9 +6,6 @@
 data/raw/
 data/processed/
 
-# Papiers (droits d'auteur, poids)
-papers/**/*.pdf
-
 # Sorties brutes volumineuses : on versionne configs, summary.md et tableaux agrégés
 results/**/*.jsonl
 results/**/*.parquet
@@ -27,7 +24,7 @@ __pycache__/
 dist/
 build/
 
-# LaTeX : artefacts de compilation du rapport (main.pdf et diff-*.pdf sont versionnés)
+# LaTeX : artefacts de compilation du rapport
 report/**/*.aux
 report/**/*.log
 report/**/*.out
@@ -39,7 +36,6 @@ report/**/*.run.xml
 report/**/*.synctex.gz
 report/**/*.fdb_latexmk
 report/**/*.fls
-report/**/diff-*.tex
 
 # Local
 CLAUDE.local.md

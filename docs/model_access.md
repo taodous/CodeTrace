@@ -1,6 +1,6 @@
 # Accès aux modèles
 
-Vérification documentaire faite le **2026-11-15** (todo P1). **Aucun test réel n'a encore été fait**
+Vérification documentaire faite le **2026-11-15**. **Aucun test réel n'a encore été fait**
 (il faut les clés API, voir « Tests réels à faire »). Chaque case indique sa source ; « ? » = non établi.
 
 Rappel du besoin : loss, zlib, Min-K% et Min-K%++ exigent les logprobs **des tokens du code fourni
@@ -10,7 +10,7 @@ en entrée** (« logprobs prompt »). Les logprobs de **complétion** ne servent
 ## Restriction aux accès gratuits (2026-11-15)
 
 Toutes les API ci-dessous sont payantes : la phase 1 se fait en local, sur des modèles open-weights
-(décision dans `notes/decisions.md`). Les tableaux suivants restent valables pour P11.
+(décision dans `docs/decisions.md`). Les tableaux suivants restent valables pour le test final (`docs/solution.md`, section 8).
 
 Modèles `:free` d'OpenRouter (catalogue public, relevé du 2026-11-15) : 14 sur 467, aucun modèle du
 sujet. Seuls `liquid/lfm-3-1.7b:free`, `particle-ai/particle-1:free` et `recursive/flint-v1.0:free`
@@ -67,13 +67,13 @@ a pu changer depuis leurs expériences.
 
 | Modèle | Scores sur logprobs du prompt (Min-K%...) | Repli possible |
 |---|---|---|
-| GPT-5 | impossible d'après la doc | méthodes sur texte généré seul (`papers/mia-boite-noire/`) |
+| GPT-5 | impossible d'après la doc | méthodes sur texte généré seul (variante par complétions, `docs/solution.md`) |
 | Gemini 2.5 Flash | impossible d'après la doc | logprobs de complétion (Vertex AI) ou texte seul ; modèle bientôt remplacé |
 | Mistral Small 24B | possible (local, ou `prompt_logprobs` de l'API Mistral à tester) | |
 | LLaMA 3.3 70B | possible (Together `echo`, ou local avec GPU suffisant) | |
 | DeepSeek-V3 | pas via l'API officielle ; local très coûteux (671B) | provider tiers avec prompt logprobs à chercher, ou logprobs de complétion |
 
-Décision à prendre et à consigner dans `notes/decisions.md` après les tests réels.
+Décision à prendre et à consigner dans `docs/decisions.md` après les tests réels.
 
 ## Tests réels à faire (non faits)
 

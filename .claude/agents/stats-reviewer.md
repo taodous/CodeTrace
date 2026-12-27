@@ -8,7 +8,7 @@ Tu es un reviewer exigeant de conférence ML (rôle de reviewer 2). Tu n'as pas 
 
 Vérifie et rapporte, point par point :
 - Fuite ou biais dans la construction membres / non-membres (dates, déduplication, near-duplicates, biais temporel).
-- Présence des baselines : score aléatoire, classifieur "sans modèle" (features de surface / date), loss, zlib, Min-K%, Min-K%++.
+- Présence des références de docs/solution.md (section 5) : baseline aveugle, perte, zlib, Min-K%, Min-K%++, écart brut, perte corrigée sans perturbation.
 - Métriques : AUC-ROC + TPR à faible FPR, intervalles de confiance, taille d'échantillon suffisante.
 - Comparaisons entre méthodes : test statistique adapté, correction pour comparaisons multiples si besoin.
 - Reproductibilité : seeds, config sauvegardée, chiffres du rapport traçables vers results/.
