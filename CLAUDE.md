@@ -19,6 +19,8 @@ Le repo n'est qu'un squelette. Rien n'est implémenté :
   dans les fiches (extraction pdftotext désalignée) ;
 - docs/model_access.md et les fichiers de notes sont des gabarits vides, sauf notes/etat_de_l_art.md
   (synthèse courte de la littérature, rédigée à partir des résumés).
+- notes/positionnement.md (2026-12-27) : proposition d'objectif, de score et de protocole, **pas encore
+  validée par les encadrants** ; ne pas la présenter comme une décision.
 - Rapport : skill /build-report + scripts/build_report.py (testé dans tests/test_build_report.py).
   Template ECE dans report/template/. report/V1/ générée le 2026-11-14 (cadrage, état de l'art
   préliminaire, aucun résultat). report/V2/ générée le 2026-12-09 (état de l'art complet à partir

@@ -54,6 +54,13 @@ Pas d'état de l'art extensif : une vraie définition de chaque technique actuel
 - [x] 2b. Rédiger l'état de l'art à partir du tableau : fait le 2026-12-09, section 2 de
       `report/V2/main.pdf` (22 travaux, 5 familles, tableau comparatif, positionnement).
 
+## Étape 2 bis : préciser le positionnement et la solution (retour du 2026-12-27)
+
+- [x] 2c. Proposition rédigée : `notes/positionnement.md` (question, objectif, score, hypothèses, périmètre).
+- [ ] 2d. Fiche SPV-MIA (arXiv 2311.06062), antériorité la plus proche du score proposé.
+- [ ] 2e. Validation par les encadrants (questions en section 7), puis entrée dans `notes/decisions.md`.
+- [ ] 2f. Reprendre le positionnement dans le rapport V3 (remplace l'argument de nouveauté de la V2).
+
 ## Étape 3 : diagramme de Gantt des étapes suivantes (sur Notion)
 
 - [ ] 3a. Lister les étapes post état de l'art (accès modèles, dataset, scores, perturbations,
