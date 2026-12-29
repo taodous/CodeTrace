@@ -2,6 +2,9 @@
 .env
 .env.*
 
+# PDF des papiers (droits d'auteur, poids) : jamais dans le repo
+papers/
+
 # Données (voir data/README.md)
 data/raw/
 data/processed/
